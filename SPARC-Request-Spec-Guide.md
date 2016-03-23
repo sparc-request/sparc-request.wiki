@@ -133,3 +133,5 @@ This line provides no context as to how a **slug** is generated. Instead, we cou
      end
 
 The original form of the test was reliant on specific attributes of the post object, but that object was defined far from our test (in the subject line at the top of the suite).
+
+_To be continued..._
