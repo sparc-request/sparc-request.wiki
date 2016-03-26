@@ -66,7 +66,12 @@ This test mixes setup and verification, will fail during teardown, and there is 
        end
      end
 
-This is a test smell, because it is verifying several conditions in one test
+This is a test smell, because it is verifying several conditions in one test. 
+
+However, an exception can be made _only if_ the following conditions hold:
+* verifications are contiguous (one expectation after another),
+* the example name/description describes each expectation and is not unwieldy, and
+* there is a _noticeable_ performance improvement.
 
 ***
 
