@@ -262,3 +262,13 @@ The final testing smell are "test hooks" which are methods in production code th
      end
 
 In this case we disable the login system when running in test mode. Not only does this much up our production code with tangential test-only concerns, but it also means that our code will run differently when in test mode than when in production mode. While this is to a certain degree inevitable, we want to minimize these sort of differences and strive for maximum test to production parity.
+
+## Strong Suggestions
+
+* If the test does not involve javascript, consider writing a view/controller/model spec instead, rather than a feature spec.
+* You should not use `wait_for_javascript` without a _very_ good reason. We'll ask why you used it.
+* Using `sleep` is forbidden.
+* Using methods from `support/fixtures.rb` is forbidden.
+* Using page objects is strongly encouraged and preferred in feature specs.
+* You should provide passing specs for your pull requests, if necessary.
+* Your pull requests should not break specs.
