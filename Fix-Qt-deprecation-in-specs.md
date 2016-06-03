@@ -1,8 +1,8 @@
 `brew uninstall qt`
 
-`brew install qt5`
+`brew install qt55` # not qt5 as it will install 5.6 which drops webkit support, see link below
 
-`brew link --force qt5`
+`brew link --force qt55`
 
 Running 
 `which qmake`
@@ -14,5 +14,4 @@ At this point I can rebuild the gem against the new qt5.
 `gem pristine capybara-webkit`
 
 
-This fix was found at [http://stackoverflow.com/questions/31736214/capybara-webkit-and-qt5-on-yosemite](http://stackoverflow.com/questions/31736214/capybara-webkit-and-qt5-on-yosemite)
-
+This fix was found at [https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit](https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit)
