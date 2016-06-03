@@ -13,3 +13,6 @@ At this point I can rebuild the gem against the new qt5.
 
 `gem pristine capybara-webkit`
 
+
+This fix was found at [http://stackoverflow.com/questions/31736214/capybara-webkit-and-qt5-on-yosemite](http://stackoverflow.com/questions/31736214/capybara-webkit-and-qt5-on-yosemite)
+
