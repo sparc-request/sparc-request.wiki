@@ -15,3 +15,6 @@ At this point I can rebuild the gem against the new qt5.
 
 
 This fix was found at [https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit](https://github.com/thoughtbot/capybara-webkit/wiki/Installing-Qt-and-compiling-capybara-webkit)
+
+
+* FYI - **'gem uninstall capybara-webkit'** followed by **'bundle install'** should clear up any spec failures regarding "capybara webkit_server failed to start".
