@@ -1,3 +1,5 @@
+# Run rake task with import/export files on -d
+
 01.  Move import file to a tmp dir within the project folder.  Then rename the import file so that there are no spaces or simply rename it to what is specified in the rake task file.
 02.  In terminal, navigate to the directory containing the import file, then  
     %chmod 777 file_name    (gives you full permissions to the file)
