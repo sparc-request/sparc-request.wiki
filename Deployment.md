@@ -71,7 +71,7 @@ then /var/www/rails/sparc-rails) run the command:
 RAILS_ENV=chosen_environment rails console (where 
 chosen_environment is the environment whose database you want to 
 access)
-- Once in the console enter: require ‘./lib/initial_cm_creation’, then 
+- Once in the console enter: require ‘./app/lib/initial_cm_creation’, then 
 enter: ‘run_initial_setup’ and follow the instructions.
 - NOTE: This tool should only be used to set up your initial institution 
 and user, as it creates users with admin privileges.
