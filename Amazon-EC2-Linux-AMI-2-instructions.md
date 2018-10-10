@@ -5,10 +5,15 @@
 `## optional instructions for making swap, not necessary if enough ram ##`
 
 `mkswap /dev/xvdb`
+
 `swapon /dev/xvdb`
+
 `cp -iv /etc/fstab{,-$(date '+%y%m%d%H%M%S').bak}`
+
 `vi /etc/fstab (add /dev/xvdf none swap sw 0 0)`
+
 `mkdir -p /var/www/rails/`
+
 `chown ec2-user:ec2-user /var/www/rails`
 
 `yum install httpd mariadb mariadb-server mariadb-devel curb-devel`
@@ -22,11 +27,17 @@
 `# as ec2-user user`
 
 `cd /var/www/rails`
+
 `git clone git@github.com:sparc-request/sparc-request.git (need to add deploy key)`
+
 `cd sparc-request`
+
 `cp .ruby-gemset.example .ruby-gemset`
+
 `rvm install ruby-2.4.2`
+
 `cd ./`
 
 `gem install bundler`
+
 `bundle install —without development test`
