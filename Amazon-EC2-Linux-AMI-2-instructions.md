@@ -1,0 +1,32 @@
+`sudo -s`
+
+`# as root`
+
+`## optional instructions for making swap, not necessary if enough ram ##`
+
+`mkswap /dev/xvdb`
+`swapon /dev/xvdb`
+`cp -iv /etc/fstab{,-$(date '+%y%m%d%H%M%S').bak}`
+`vi /etc/fstab (add /dev/xvdf none swap sw 0 0)`
+`mkdir -p /var/www/rails/`
+`chown ec2-user:ec2-user /var/www/rails`
+
+`yum install httpd mariadb mariadb-server mariadb-devel curb-devel`
+
+`gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB`
+
+`\curl -sSL https://get.rvm.io | bash`
+
+`vi /etc/group (add ec2-user to rvm group)`
+
+`# as ec2-user user`
+
+`cd /var/www/rails`
+`git clone git@github.com:sparc-request/sparc-request.git (need to add deploy key)`
+`cd sparc-request`
+`cp .ruby-gemset.example .ruby-gemset`
+`rvm install ruby-2.4.2`
+`cd ./`
+
+`gem install bundler`
+`bundle install —without development test`
