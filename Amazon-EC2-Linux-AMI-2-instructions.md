@@ -109,12 +109,14 @@ production:
   timeout: 5000
 ```
 
-`RAILS_ENV=production rake db:create`
+```
+RAILS_ENV=production rake db:create
 
-`RAILS_ENV=production rake db:migrate`
+RAILS_ENV=production rake db:migrate
 
-`RAILS_ENV=production rails r initial_cm_creation`
+RAILS_ENV=production rails r initial_cm_creation
 
-`RAILS_ENV=production rake import_permissible_values`
+RAILS_ENV=production rake import_permissible_values
 
-`cp .env.example .env (change values)`
+cp .env.example .env (change values)
+```
