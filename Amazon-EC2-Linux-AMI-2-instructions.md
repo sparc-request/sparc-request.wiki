@@ -95,8 +95,7 @@ NameVirtualHost *:80
 
 `vi config/database.yml (example file below)`
 
-```
-production:
+```production:
   username: username
   password: ******
   adapter: mysql2
