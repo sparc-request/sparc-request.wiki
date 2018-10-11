@@ -92,3 +92,16 @@ NameVirtualHost *:80
     #      require valid-user
     #    </Location>
 </VirtualHost>```
+
+`vi config/database.yml (example file below)`
+
+```
+production:
+  username: username
+  password: ******
+  adapter: mysql2
+  encoding: utf8
+  database: sparc_request
+  pool: 5
+  timeout: 5000
+```
