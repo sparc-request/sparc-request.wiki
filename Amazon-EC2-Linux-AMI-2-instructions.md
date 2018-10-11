@@ -108,3 +108,8 @@ production:
   pool: 5
   timeout: 5000
 ```
+
+`RAILS_ENV=production rake db:create`
+
+`RAILS_ENV=production rake db:migrate`
+
