@@ -1,49 +1,84 @@
-`sudo -s`
+```sudo -s
 
-`# as root`
+# as root
 
-`## optional instructions for making swap, not necessary if enough ram ##`
+## optional instructions for making swap, not necessary if enough ram ##
 
-`mkswap /dev/xvdb`
+mkswap /dev/xvdb
 
-`swapon /dev/xvdb`
+swapon /dev/xvdb
 
-`cp -iv /etc/fstab{,-$(date '+%y%m%d%H%M%S').bak}`
+cp -iv /etc/fstab{,-$(date '+%y%m%d%H%M%S').bak}
 
-`vi /etc/fstab (add /dev/xvdf none swap sw 0 0)`
+vi /etc/fstab (add /dev/xvdf none swap sw 0 0)
 
-`mkdir -p /var/www/rails/`
+mkdir -p /var/www/rails/
 
-`chown ec2-user:ec2-user /var/www/rails`
+chown ec2-user:ec2-user /var/www/rails
 
-`yum install httpd mariadb mariadb-server mariadb-devel curb-devel httpd-devel apr-devel apr-util-devel`
+yum install httpd mariadb mariadb-server mariadb-devel curb-devel httpd-devel apr-devel apr-util-devel
 
-`gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB`
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB
 
-`\curl -sSL https://get.rvm.io | bash`
+\curl -sSL https://get.rvm.io | bash
 
-`vi /etc/group (add ec2-user to rvm group)`
+vi /etc/group (add ec2-user to rvm group)
 
-`# as ec2-user user`
+# as ec2-user user
 
-`cd /var/www/rails`
+cd /var/www/rails
 
-`git clone git@github.com:sparc-request/sparc-request.git (need to add deploy key)`
+git clone git@github.com:sparc-request/sparc-request.git (need to add deploy key)
 
-`cd sparc-request`
+cd sparc-request
 
-`cp .ruby-gemset.example .ruby-gemset`
+cp .ruby-gemset.example .ruby-gemset
 
-`rvm install ruby-2.4.2`
+rvm install ruby-2.4.2
 
-`cd ./`
+cd ./
 
-`gem install bundler`
+gem install bundler
 
-`bundle install —without development test`
+bundle install —without development test
 
-`gem install passenger`
+gem install passenger
 
-`rvmsudo passenger-install-apache2-module`
+rvmsudo passenger-install-apache2-module
 
-`sudo vi /etc/httpd/conf.d/sparc.conf (example file in wiki)`
+sudo vi /etc/httpd/conf.d/sparc.conf (example file below)
+```
+
+```# Force SSL - this is turned off for now, enable this once you have certificates installed
+NameVirtualHost *:80
+<VirtualHost *:80>
+    #    RewriteEngine on
+    #    ReWriteCond %{SERVER_PORT} !^443$
+    #    RewriteRule ^/(.*) https://%{HTTP_HOST}/$1 [NC,R,L]
+
+    # ------------------------------------------------------------------------------------ #
+    # Rails/SPARC Configuration
+    # ------------------------------------------------------------------------------------ #
+
+    DocumentRoot /var/www/rails/sparc-request/public
+
+    #PassengerLogLevel 3
+    PassengerRuby /usr/local/rvm/wrappers/ruby-2.4.2/ruby
+    RackEnv production
+
+    #<Location /Shibboleth.sso>
+    #  PassengerEnabled off
+    #</Location>
+
+    <Directory /var/www/rails/sparc-request/public>
+      Allow from all
+      Options -MultiViews
+    </Directory>
+
+    #sparc-request auth, disabled for now, enable once shibboleth is installed
+    #    <Location /identities/auth/shibboleth/callback>
+    #      AuthType shibboleth
+    #      ShibRequireSession On
+    #      require valid-user
+    #    </Location>
+</VirtualHost>```
