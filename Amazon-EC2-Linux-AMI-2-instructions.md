@@ -45,9 +45,19 @@ bundle install —without development test
 gem install passenger
 
 rvmsudo passenger-install-apache2-module
-
-sudo vi /etc/httpd/conf.d/sparc.conf (example file below)
 ```
+
+`sudo vi /etc/httpd/conf.modules.d/00-passenger.conf (example file below)`
+
+```
+LoadModule passenger_module /usr/local/rvm/gems/ruby-2.4.2@sparc-request/gems/passenger-5.3.5/buildout/apache2/mod_passenger.so
+<IfModule mod_passenger.c>
+  PassengerRoot /usr/local/rvm/gems/ruby-2.4.2@sparc-request/gems/passenger-5.3.5
+  PassengerDefaultRuby /usr/local/rvm/gems/ruby-2.4.2@sparc-request/wrappers/ruby
+</IfModule>
+```
+
+`sudo vi /etc/httpd/conf.d/sparc.conf (example file below)`
 
 ```# Force SSL - this is turned off for now, enable this once you have certificates installed
 NameVirtualHost *:80
