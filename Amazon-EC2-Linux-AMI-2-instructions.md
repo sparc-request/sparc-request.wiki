@@ -38,7 +38,7 @@ rvm install ruby-2.4.2
 
 cd ./
 
-gem install bundler
+gem install bundler rake
 
 bundle install —without development test
 
