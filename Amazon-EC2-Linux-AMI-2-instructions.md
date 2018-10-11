@@ -1,4 +1,5 @@
-```sudo -s
+```
+sudo -s
 
 # as root
 
@@ -59,7 +60,8 @@ LoadModule passenger_module /usr/local/rvm/gems/ruby-2.4.2@sparc-request/gems/pa
 
 `sudo vi /etc/httpd/conf.d/sparc.conf (example file below)`
 
-```# Force SSL - this is turned off for now, enable this once you have certificates installed
+```
+# Force SSL - this is turned off for now, enable this once you have certificates installed
 NameVirtualHost *:80
 <VirtualHost *:80>
     #    RewriteEngine on
@@ -91,11 +93,13 @@ NameVirtualHost *:80
     #      ShibRequireSession On
     #      require valid-user
     #    </Location>
-</VirtualHost>```
+</VirtualHost>
+```
 
 `vi config/database.yml (example file below)`
 
-```production:
+```
+production:
   username: username
   password: ******
   adapter: mysql2
