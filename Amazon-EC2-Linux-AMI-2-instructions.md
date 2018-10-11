@@ -113,3 +113,8 @@ production:
 
 `RAILS_ENV=production rake db:migrate`
 
+`RAILS_ENV=production rails r initial_cm_creation`
+
+`RAILS_ENV=production rake import_permissible_values`
+
+`cp .env.example .env (change values)`
