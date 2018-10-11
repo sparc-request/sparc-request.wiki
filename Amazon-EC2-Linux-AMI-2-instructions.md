@@ -16,7 +16,7 @@
 
 `chown ec2-user:ec2-user /var/www/rails`
 
-`yum install httpd mariadb mariadb-server mariadb-devel curb-devel`
+`yum install httpd mariadb mariadb-server mariadb-devel curb-devel httpd-devel apr-devel apr-util-devel`
 
 `gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3 7D2BAF1CF37B13E2069D6956105BD0E739499BDB`
 
@@ -41,3 +41,7 @@
 `gem install bundler`
 
 `bundle install —without development test`
+
+`gem install passenger`
+
+`rvmsudo passenger-install-apache2-module`
