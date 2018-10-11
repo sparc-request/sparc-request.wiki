@@ -119,4 +119,6 @@ RAILS_ENV=production rails r initial_cm_creation
 RAILS_ENV=production rake import_permissible_values
 
 cp .env.example .env (change values)
+
+Lastly, connect to the DB and change any settings (settings table) to what you want.  Mainly IP address
 ```
