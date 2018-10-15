@@ -41,7 +41,7 @@ cd ./
 
 gem install bundler rake
 
-bundle install —without development test
+bundle install --without development test
 
 gem install passenger
 
