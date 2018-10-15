@@ -75,7 +75,7 @@ NameVirtualHost *:80
     DocumentRoot /var/www/rails/sparc-request/public
 
     #PassengerLogLevel 3
-    PassengerRuby /usr/local/rvm/wrappers/ruby-2.4.2/ruby
+    #PassengerRuby /usr/local/rvm/wrappers/ruby-2.4.2/ruby
     RackEnv production
 
     #<Location /Shibboleth.sso>
